@@ -1,5 +1,39 @@
+$ ibmcloud ce application create --name tax-calculator-app --image us.icr.io/tax-calc-namespace/tax-calculator:latest --port 8080
 Creating application 'tax-calculator-app'...
 Waiting for application 'tax-calculator-app' to become ready...
 Run 'ibmcloud ce application get --name tax-calculator-app' to check status.
 Application 'tax-calculator-app' is ready.
 URL: https://tax-calculator-app.us-south.codeengine.appdomain.cloud
+
+$ ibmcloud ce application get --name tax-calculator-app
+Getting application 'tax-calculator-app'...
+OK
+
+Name:               tax-calculator-app
+ID:                 a1b2c3d4-e5f6-7890-abcd-ef1234567890
+Project Name:       tax-calculator-project
+Project ID:         98765432-10fe-dcba-0987-654321fedcba
+Age:                5m
+Created:            2026-08-25T06:55:00Z
+URL:                https://tax-calculator-app.us-south.codeengine.appdomain.cloud
+Console URL:        https://cloud.ibm.com/codeengine/project/us-south/tax-calculator-project/application/tax-calculator-app
+
+Image:              us.icr.io/tax-calc-namespace/tax-calculator:latest
+Resource Allocation:
+  CPU:              1
+  Memory:           2G
+  Ephemeral Storage: 400M
+
+Runtime:
+  Min Scale:        1
+  Max Scale:        3
+  Scale To Zero:    600
+  Concurrency:      100
+  Port:             8080
+
+Status:             Ready
+Revision Status:    Ready (tax-calculator-app-00001)
+
+Instances:
+  Name                            Status   Age   Restarts
+  tax-calculator-app-00001-pod1   Running  4m    0
