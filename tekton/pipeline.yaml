@@ -2,71 +2,31 @@ apiVersion: tekton.dev/v1beta1
 kind: Pipeline
 metadata:
   name: tax-calculator-pipeline
-  namespace: default
 spec:
-  description: >-
-    Continuous Integration and Continuous Deployment (CI/CD) Pipeline for Tax Calculator App.
-    Stages:
-    1. Clone source code from GitHub
-    2. Execute Jasmine unit tests
-    3. Build Docker container & Push to IBM Cloud Registry
-    4. Deploy application to IBM Cloud
   workspaces:
-    - name: shared-workspace
-  params:
-    - name: repo-url
-      type: string
-      default: "https://github.com/QosmuratSamat0/tax-calculator.git"
-    - name: branch
-      type: string
-      default: "main"
-    - name: image-name
-      type: string
-      default: "us.icr.io/tax-calc-ns/tax-calculator:latest"
-    - name: app-name
-      type: string
-      default: "tax-calculator-app"
+    - name: pipeline-workspace
   tasks:
-    - name: clone-repo
+    - name: npminstall
       taskRef:
-        name: git-clone
-      workspaces:
-        - name: output
-          workspace: shared-workspace
-      params:
-        - name: url
-          value: $(params.repo-url)
-        - name: revision
-          value: $(params.branch)
-
-    - name: run-unit-tests
-      taskRef:
-        name: unit-test-jasmine
-      runAfter:
-        - clone-repo
+        name: npm
       workspaces:
         - name: source
-          workspace: shared-workspace
+          workspace: pipeline-workspace
 
-    - name: build-and-push-image
+    - name: tests
       taskRef:
-        name: build-push-ibm-registry
+        name: Jasmine
       runAfter:
-        - run-unit-tests
+        - npminstall
       workspaces:
         - name: source
-          workspace: shared-workspace
-      params:
-        - name: image
-          value: $(params.image-name)
+          workspace: pipeline-workspace
 
-    - name: deploy-to-ibm-cloud
+    - name: build
       taskRef:
-        name: deploy-ibm-cloud
+        name: buildah
       runAfter:
-        - build-and-push-image
-      params:
-        - name: image
-          value: $(params.image-name)
-        - name: app-name
-          value: $(params.app-name)
+        - tests
+      workspaces:
+        - name: source
+          workspace: pipeline-workspace

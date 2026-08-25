@@ -5,7 +5,14 @@ metadata:
 spec:
   pipelineRef:
     name: tax-calculator-pipeline
+  params:
+    - name: repo-url
+      value: "https://github.com/QosmuratSamat0/tax-calculator.git"
+    - name: branch
+      value: "main"
+    - name: image-name
+      value: "us.icr.io/tax-calc-namespace/tax-calculator:latest"
   workspaces:
-    - name: shared-workspace
+    - name: pipeline-workspace
       persistentVolumeClaim:
-        claimName: tax-calculator-pvc
+        claimName: pipelinerun-pvc
