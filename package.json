@@ -1,0 +1,29 @@
+{
+  "name": "tax-calculator",
+  "version": "1.0.0",
+  "description": "Tax Calculator Web Application - IBM DevOps Final Project",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "jasmine",
+    "test:coverage": "nyc jasmine"
+  },
+  "keywords": [
+    "tax-calculator",
+    "ibm-cloud",
+    "tekton",
+    "jasmine",
+    "docker",
+    "devops"
+  ],
+  "author": "QosmuratSamat0",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "jasmine": "^5.1.0"
+  }
+}

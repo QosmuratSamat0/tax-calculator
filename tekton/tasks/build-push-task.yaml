@@ -1,0 +1,29 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: build-push-ibm-registry
+  namespace: default
+spec:
+  description: >-
+    Builds container image with Buildah/Kaniko and pushes to IBM Cloud Container Registry.
+  workspaces:
+    - name: source
+      description: The workspace containing Dockerfile and source code.
+  params:
+    - name: image
+      type: string
+      description: Target IBM Cloud Container Registry image path (e.g. us.icr.io/tax-calc-ns/tax-calculator:latest)
+  steps:
+    - name: build-and-push
+      image: gcr.io/kaniko-project/executor:latest
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -e
+        echo "=== Building Docker Image for Tax Calculator ==="
+        echo "Target Image: $(params.image)"
+        /kaniko/executor \
+          --context=$(workspaces.source.path) \
+          --dockerfile=$(workspaces.source.path)/Dockerfile \
+          --destination=$(params.image)
+        echo "=== Image Built and Pushed to IBM Cloud Registry Successfully ==="

@@ -1,0 +1,28 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: git-clone
+  namespace: default
+spec:
+  description: >-
+    Clones a Git repository from GitHub into the shared workspace.
+  workspaces:
+    - name: output
+      description: The workspace where the repository will be cloned.
+  params:
+    - name: url
+      type: string
+      description: Repository URL to clone (e.g. https://github.com/QosmuratSamat0/tax-calculator.git)
+    - name: revision
+      type: string
+      default: main
+      description: Git revision to checkout (branch, tag, sha)
+  steps:
+    - name: clone
+      image: alpine/git:latest
+      script: |
+        #!/bin/sh
+        set -e
+        echo "Cloning repository $(params.url) branch $(params.revision)..."
+        git clone --depth 1 -b $(params.revision) $(params.url) $(workspaces.output.path)
+        echo "Git clone completed successfully."
